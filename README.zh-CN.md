@@ -97,6 +97,12 @@ InHand Mo 系列单板计算机的 Mo Studio 与工具链使用示例。
 
 `products/mo62a/toolchain/versions.json` 维护 TI 工具链固定版本和官方入口，包含已有教程记录的 R5F SDK、Arm Clang、SysConfig 配套；Linux/A53 交叉编译组合仍标未验证。 developer 固定源码版本后统一校验和渲染，本仓库不部署文档网站。
 
+每个已上线产品有一份 `products/<目录>/toolchain/versions.json`（schema 2，对应 developer 目录契约 3），字段与厂商无关，任何平台的产品只需填数据即可接入：
+
+- `product`：developer 注册表中的产品 ID，例如 `mo-62a`。
+- `ai_toolchain`：模型编译工具链，包括 `name`、`vendor`、`version`、`repository` 和固定的 `commit`；`compiler`（`name`、`release`、`url`、`sha256`）；主机运行时 `runtime`（`name`、`version`）；`host`（`architecture`、`python`，可选 `setup` 脚本）；支持的 `images`；可选 `references` 和 `note`。网站不展示的厂商信息（SoC、SDK 基线、固件包等）放在 `vendor_details`。
+- `toolchains[]`：产品特有的工具小节，例如 MCU SDK：`id`、`title`，以及 `verification: documented`（需 `images`、`host`、固定的 `evidence`、可选文档 `guide` 和安装包 `name`、`version`、`file`、`url`、`sha256`、`bytes`）或 `verification: unverified`（需 `note`，不列安装包）。
+
 Node 22 下运行 `node scripts/check-catalog.mjs` 和 `node --test tests/*.test.mjs`。validation/ 是 developer 已提交规则的固定副本，通过哈希核验，不手工编辑。集成预览在 developer 中运行 `npm run preview -- --source mo-tools=/path/to/mo-tools`。
 
 框架图由 developer/scripts/render-architecture.mjs 统一生成，修改公共架构后同步生成各仓库图。图中为职责边界；当前可用目录和验证范围以状态段及目录清单为准。
