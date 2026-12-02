@@ -1,87 +1,110 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "product": "mo-62a",
   "source": "mo-docs version-map 2026-10-21 audit",
   "policy": "Provide TI edgeai-tidl-tools directly; no wrapper; link to official downloads only.",
-  "tidl_tools": {
+  "ai_toolchain": {
+    "name": "edgeai-tidl-tools",
+    "vendor": "Texas Instruments",
+    "version": "11_02_17_00",
     "repository": "https://github.com/TexasInstruments/edgeai-tidl-tools",
-    "tag": "11_02_17_00",
     "commit": "d2be7203e5680298d7f54bcbd38e299d1bc22bfd",
-    "compiler_release": "REL.TIDL.11.02.17.00",
-    "compiler_commit": "6f5289fd1c17cf03ff21caa842c9706a06e11fcc",
-    "compiler_archive": "https://software-dl.ti.com/jacinto7/esd/tidl-tools/11_02_17_00/TIDL_TOOLS/AM62A/tidl_tools.tar.gz",
-    "compiler_archive_sha256": "303ca8a54250e5c09d842206b4f430381be68fd250ecf1c49ab9376a87c34e16",
-    "compatibility_table": "https://github.com/TexasInstruments/edgeai-tidl-tools/blob/11_02_17_00/docs/sdk_version_compatibility_table.md",
-    "target_update_script": "https://github.com/TexasInstruments/edgeai-tidl-tools/blob/11_02_17_00/scripts/setup/update_target.sh"
-  },
-  "host": {
-    "architecture": "x86_64",
-    "python": "3.10",
-    "onnxruntime_tidl": "1.23.0",
-    "onnxruntime_tidl_wheel": "https://software-dl.ti.com/jacinto7/esd/tidl-tools/11_02_17_00/OSRT_TOOLS/X86_64_LINUX/UBUNTU_22_04/onnxruntime_tidl-1.23.0-cp310-cp310-linux_x86_64.whl",
-    "setup": "host-setup/setup_host.sh"
-  },
-  "target": {
-    "soc": "AM62A",
-    "am62a_sdk_baseline": "11.01.07.05",
-    "target_firmware_dir": "edgeai/11_1",
-    "firmware_archive": "https://software-dl.ti.com/jacinto7/esd/tidl-tools/11_02_17_00/FIRMWARES/AM62A/edgeai/11_1/firmware.tar.gz",
-    "tidl_lib_archive": "https://software-dl.ti.com/jacinto7/esd/tidl-tools/11_02_17_00/FIRMWARES/AM62A/edgeai/11_1/tidl_lib.tar.gz",
-    "mo_images": [
-      "V1.1.0",
-      "V1.1.1"
-    ],
-    "board_runtime_note": "Mo62A V1.1.0 and V1.1.1 ship Python 3.13.5 and TI ONNX Runtime 1.23.0; do not install host packages on the board."
-  },
-  "r5f": {
-    "id": "mcu-r5f",
-    "board": "mo-62a",
+    "compiler": {
+      "name": "TIDL",
+      "release": "REL.TIDL.11.02.17.00",
+      "commit": "6f5289fd1c17cf03ff21caa842c9706a06e11fcc",
+      "url": "https://software-dl.ti.com/jacinto7/esd/tidl-tools/11_02_17_00/TIDL_TOOLS/AM62A/tidl_tools.tar.gz",
+      "sha256": "303ca8a54250e5c09d842206b4f430381be68fd250ecf1c49ab9376a87c34e16"
+    },
+    "runtime": {
+      "name": "TI ONNX Runtime",
+      "version": "1.23.0",
+      "url": "https://software-dl.ti.com/jacinto7/esd/tidl-tools/11_02_17_00/OSRT_TOOLS/X86_64_LINUX/UBUNTU_22_04/onnxruntime_tidl-1.23.0-cp310-cp310-linux_x86_64.whl"
+    },
+    "host": {
+      "architecture": "x86_64",
+      "python": "3.10",
+      "setup": "host-setup/setup_host.sh"
+    },
     "images": [
       "V1.1.0",
       "V1.1.1"
     ],
-    "host": {
-      "os": "Linux",
-      "architecture": "x86_64"
-    },
-    "verification": "documented",
-    "evidence": {
-      "repository": "inhandnet/mo-docs",
-      "commit": "c03bb2243bd5e82afc78fa57dd77460adaa6d5cf",
-      "path": "docs/mo-62a/real-time-cores/sdk-setup.mdx",
-      "scope": "Versions and installer hashes recorded by the existing tutorial; not a new SDK or board qualification."
-    },
-    "components": [
+    "references": [
       {
-        "name": "MCU+ SDK for AM62Ax",
-        "version": "11.01.00.16",
-        "file": "mcu_plus_sdk_am62ax_11_01_00_16-linux-x64-installer.run",
-        "bytes": 236024909,
-        "sha256": "07c2f526505c0881dd9e7b57809f8b0c98983a7b9c182180dc97c88d8724cefe",
-        "url": "https://dr-download.ti.com/software-development/software-development-kit-sdk/MD-b4i0McWpWx/11.01.00.16/mcu_plus_sdk_am62ax_11_01_00_16-linux-x64-installer.run"
+        "label": "SDK version compatibility table",
+        "url": "https://github.com/TexasInstruments/edgeai-tidl-tools/blob/11_02_17_00/docs/sdk_version_compatibility_table.md"
       },
       {
-        "name": "TI Arm Clang",
-        "version": "4.0.1.LTS",
-        "file": "ti_cgt_armllvm_4.0.1.LTS_linux-x64_installer.bin",
-        "bytes": 215898693,
-        "sha256": "a7b34001e30f60c5dba219dca45f531512ee390b0946ad862df2d291ccea395f",
-        "url": "https://www.ti.com/tool/download/ARM-CGT-CLANG/4.0.1.LTS"
-      },
-      {
-        "name": "SysConfig",
-        "version": "1.24.0.4150",
-        "file": "sysconfig-1.24.0_4150-setup.run",
-        "bytes": 168809214,
-        "sha256": "a636a502bc82ec74a7a8a136440af603d2050e3094743280bbc37a0dd5ecb8e2",
-        "url": "https://www.ti.com/tool/download/SYSCONFIG/1.24.0.4150"
+        "label": "Target update script",
+        "url": "https://github.com/TexasInstruments/edgeai-tidl-tools/blob/11_02_17_00/scripts/setup/update_target.sh"
       }
-    ]
+    ],
+    "note": "Mo62A V1.1.0 and V1.1.1 ship Python 3.13.5 and TI ONNX Runtime 1.23.0; do not install host packages on the board.",
+    "vendor_details": {
+      "soc": "AM62A",
+      "sdk_baseline": "11.01.07.05",
+      "target_firmware_dir": "edgeai/11_1",
+      "firmware_archive": "https://software-dl.ti.com/jacinto7/esd/tidl-tools/11_02_17_00/FIRMWARES/AM62A/edgeai/11_1/firmware.tar.gz",
+      "tidl_lib_archive": "https://software-dl.ti.com/jacinto7/esd/tidl-tools/11_02_17_00/FIRMWARES/AM62A/edgeai/11_1/tidl_lib.tar.gz"
+    }
   },
-  "linux_cross": {
-    "id": "linux-a53",
-    "board": "mo-62a",
-    "verification": "unverified",
-    "components": [],
-    "note": "No validated Linux/A53 cross-toolchain combination is published here. The existing EdgeAI C/C++ examples build natively on the board."
-  }
+  "toolchains": [
+    {
+      "id": "mcu-r5f",
+      "title": "MCU R5F firmware development",
+      "verification": "documented",
+      "images": [
+        "V1.1.0",
+        "V1.1.1"
+      ],
+      "host": {
+        "os": "Linux",
+        "architecture": "x86_64"
+      },
+      "evidence": {
+        "repository": "inhandnet/mo-docs",
+        "commit": "c03bb2243bd5e82afc78fa57dd77460adaa6d5cf",
+        "path": "docs/mo-62a/real-time-cores/sdk-setup.mdx",
+        "scope": "Versions and installer hashes recorded by the existing tutorial; not a new SDK or board qualification."
+      },
+      "guide": {
+        "label": "SDK installation and evidence",
+        "route": "/docs/mo-62a/real-time-cores/sdk-setup/"
+      },
+      "components": [
+        {
+          "name": "MCU+ SDK for AM62Ax",
+          "version": "11.01.00.16",
+          "file": "mcu_plus_sdk_am62ax_11_01_00_16-linux-x64-installer.run",
+          "bytes": 236024909,
+          "sha256": "07c2f526505c0881dd9e7b57809f8b0c98983a7b9c182180dc97c88d8724cefe",
+          "url": "https://dr-download.ti.com/software-development/software-development-kit-sdk/MD-b4i0McWpWx/11.01.00.16/mcu_plus_sdk_am62ax_11_01_00_16-linux-x64-installer.run"
+        },
+        {
+          "name": "TI Arm Clang",
+          "version": "4.0.1.LTS",
+          "file": "ti_cgt_armllvm_4.0.1.LTS_linux-x64_installer.bin",
+          "bytes": 215898693,
+          "sha256": "a7b34001e30f60c5dba219dca45f531512ee390b0946ad862df2d291ccea395f",
+          "url": "https://www.ti.com/tool/download/ARM-CGT-CLANG/4.0.1.LTS"
+        },
+        {
+          "name": "SysConfig",
+          "version": "1.24.0.4150",
+          "file": "sysconfig-1.24.0_4150-setup.run",
+          "bytes": 168809214,
+          "sha256": "a636a502bc82ec74a7a8a136440af603d2050e3094743280bbc37a0dd5ecb8e2",
+          "url": "https://www.ti.com/tool/download/SYSCONFIG/1.24.0.4150"
+        }
+      ]
+    },
+    {
+      "id": "linux-a53",
+      "title": "Linux cross-compilation",
+      "verification": "unverified",
+      "components": [],
+      "note": "No validated Linux/A53 cross-toolchain combination is published here. The existing EdgeAI C/C++ examples build natively on the board."
+    }
+  ]
 }

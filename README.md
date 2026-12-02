@@ -147,6 +147,12 @@ This repository is licensed under the terms in [LICENSE](LICENSE). Third-party c
 
 `products/mo62a/toolchain/versions.json` owns the selected TI toolchain versions and official download references. It includes the documented MCU+ SDK / Arm Clang / SysConfig combination; Linux/A53 cross-compilation remains explicitly unverified. SDK installers stay with TI. Developer reads a pinned source revision, validates the combined data, and renders the website; this repository has no documentation-site frontend or website deployment.
 
+Each active product has `products/<dir>/toolchain/versions.json` (schema 2, developer catalog contract 3), written in vendor-neutral fields so a product on any platform is added by data alone:
+
+- `product`: the developer registry id, for example `mo-62a`.
+- `ai_toolchain`: the model compilation toolchain: `name`, `vendor`, `version`, `repository` and pinned `commit`; `compiler` (`name`, `release`, `url`, `sha256`); host `runtime` (`name`, `version`); `host` (`architecture`, `python`, optional `setup` script); supported `images`; optional `references` and `note`. Vendor facts the website does not show (SoC, SDK baseline, firmware archives) go in `vendor_details`.
+- `toolchains[]`: product-specific sections such as an MCU SDK: `id`, `title`, and either `verification: documented` with `images`, `host`, pinned `evidence`, an optional docs `guide` and installers (`name`, `version`, `file`, `url`, `sha256`, `bytes`), or `verification: unverified` with a `note` and no installers.
+
 Run `node scripts/check-catalog.mjs` and `node --test tests/*.test.mjs` with Node 22. `validation/` is exported from a committed developer contract and checked by hash; do not edit it locally. For integrated preview, run developer's `npm run preview -- --source mo-tools=/path/to/mo-tools`.
 
 Diagrams are generated centrally by developer/scripts/render-architecture.mjs. Regenerate all repository diagrams after changing the common architecture. Diagrams show ownership; the status section and catalog define currently available content and verification.
